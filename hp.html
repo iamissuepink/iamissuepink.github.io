@@ -639,6 +639,7 @@ body .phone{margin-left:auto!important;margin-right:auto!important}
 :root[data-tpl="gal"]{--hi:#ff2e97;--hi2:#ffb3d9;--ink:#ffd6ec;--line:#5a1b38;--glit:#ff2e97,#ffffff,#ffb3d9}
 </style>
 <link rel="stylesheet" href="parts.css?v=1">
+<link rel="stylesheet" href="tpl.css?v=1">
 </head>
 <body>
 <div class="mbar"><a class="lg" href="index.html">めろﾋﾟｮﾝ☆</a><span id="mid"></span><span style="display:flex;gap:10px;align-items:center"><a class="ic" href="mypage.html" aria-label="ﾏｲﾍﾟｰｼﾞ">👤</a><a class="ic" href="search.html" aria-label="ﾎﾑﾍﾟ検索">🔍</a><a class="ic" href="#" id="rlt" aria-label="ﾎﾑﾍﾟﾙｰﾚｯﾄ">🎲</a><a id="rpt" href="report.html">通報</a></span></div>
@@ -760,7 +761,7 @@ function tplTxt(k,nick){
   var d=TPL.garake.txt,t=(TPL[k]||{}).txt||d,n=String(nick==null?'':nick);
   function f(a,b){return String(a!=null?a:b).split('%').join(n)}
   return {title:f(t.title,d.title),sub:f(t.sub,d.sub),marquee:f(t.marquee,d.marquee),
-    mood:f(t.mood,d.mood),msg:f(t.msg,d.msg),thanks:f(t.thanks,d.thanks),
+    mood:f(t.mood,d.mood),msg:f(t.msg,d.msg),thanks:f(t.thanks,d.thanks),poem:f(t.poem,d.poem),rule:f(t.rule,d.rule),
     qa:(t.qa||d.qa).map(function(l){return [l,'']})};
 }
 /* テンプレを変えたとき、まだ書いてない欄だけ差しかえる（書いた文章ゎ消さない） */
@@ -770,7 +771,7 @@ var LEGACY={msg:"ﾖｳｺｿ(*´∀`*)ﾉ\n[big]めろﾋﾟｮﾝ☆の[/big]\
 function applyTplText(nt){
   if(!TPL[nt]||!R||!D)return;
   var nick=R.nickname,o=tplTxt(D.tpl,nick),n=tplTxt(nt,nick);
-  ['title','sub','marquee','mood','msg','thanks'].forEach(function(k){
+  ['title','sub','marquee','mood','msg','thanks','poem','rule'].forEach(function(k){
     var cur=D[k]==null?'':String(D[k]);
     if(cur===''||cur===o[k]||cur===LEGACY[k])D[k]=n[k];
   });
@@ -806,10 +807,10 @@ function deco(t){
     if(h===p)break}
   if(blocks.length)h=h.replace(/\u0001HB(\d+)\u0001/g,function(m,bi){return '<iframe class="uhtml ufree" sandbox="allow-scripts allow-top-navigation-by-user-activation" title="自由HTML" srcdoc="'+esc(htmlDoc(blocks[bi]))+'"></iframe>'});
   return h.replace(/\n/g,'<br>')}
-function def(nick){var G=tplTxt('garake',nick);return {tpl:'garake',msg:G.msg,sub:G.sub,title:G.title,theme:'pink',marquee:G.marquee,mood:G.mood,showCounter:true,intro:'',song:'',icon:'',iconPath:'',colors:{},tags:[],thanks:G.thanks,showClaps:true,kiri:'',
+function def(nick){var G=tplTxt('garake',nick);return {tpl:'garake',msg:G.msg,sub:G.sub,title:G.title,poem:G.poem,rule:G.rule,theme:'pink',marquee:G.marquee,mood:G.mood,showCounter:true,intro:'',song:'',icon:'',iconPath:'',colors:{},tags:[],thanks:G.thanks,showClaps:true,kiri:'',
   qa:[['名前',''],['ﾆｯｸﾈｰﾑ',''],['誕生日',''],['血液型',''],['趣味',''],['好きな食べ物',''],['ﾏｲﾌﾞｰﾑ',''],['最後に一言','']],real:[],
   menu:Object.keys(BUILTIN).map(function(k){return {k:k,l:BUILTIN[k],on:true}}),pages:{}}}
-function fix(d,nick){var b=def(nick);d=d&&typeof d==='object'?d:{};Object.keys(b).forEach(function(k){if(d[k]===undefined)d[k]=b[k]});
+function fix(d,nick){var b=def(nick);d=d&&typeof d==='object'?d:{};if(d.poem===undefined||d.rule===undefined){var tt=tplTxt(TPL[d.tpl]?d.tpl:'garake',nick);if(d.poem===undefined)d.poem=tt.poem;if(d.rule===undefined)d.rule=tt.rule}Object.keys(b).forEach(function(k){if(d[k]===undefined)d[k]=b[k]});
   if(!Array.isArray(d.qa))d.qa=[];if(!Array.isArray(d.real))d.real=[];if(!Array.isArray(d.menu))d.menu=b.menu;
   if(!d.pages||typeof d.pages!=='object')d.pages={};if(!d.colors||typeof d.colors!=='object')d.colors={};if(!Array.isArray(d.tags))d.tags=[];if(!TPL[d.tpl])d.tpl='garake';
   d.design=PARTS.norm(d.design);var hh={};if(d.html&&typeof d.html==='object')['top','prof','intro','real'].forEach(function(k){var x=d.html[k];if(x&&typeof x==='object'&&typeof x.h==='string')hh[k]={h:x.h,h0:typeof x.h0==='string'?x.h0:x.h,conv:x.conv||''}});d.html=hh;if(!TPL[d.tpl])d.tpl='garake';
@@ -956,7 +957,208 @@ gal:{html:`<div class="tg-hd"><div class="tg-hdin"><img class="tg-cr l" src="${G
 [TAGS]
 <div class="tg-line"></div>
 [FOOT]`}};
-var SLOTN={title:'ﾎﾑﾍﾟ名',sub:'ﾎﾑﾍﾟ名の下のひとこと',marquee:'流れる文字',mood:'今日の気分',msg:'TOPの文',photo:'TOP写真',menu:'ﾒﾆｭｰ',opts:'ｶｳﾝﾀｰ・拍手・曲',tags:'タグ'};
+/* ===== テンプレ（HTML型）9種類：2026-11-30 作り直し ===== */
+var S='img/sozai/';
+function TP(id){return 'img/tpl/'+id+'/'}
+TPLH.garake={html:`<div class="gk-fr"><div class="gk-td">
+<div class="gk-ttl">{{titlec}}</div>
+<div class="gk-sub">{{sub}}</div>
+<div class="gk-ln"><img src="${S}line_heart.gif" alt=""></div>
+[PHOTO]
+<div class="gk-mq">{{marquee}}</div>
+<div class="gk-poem" data-need="poem">{{poem}}</div>
+<div class="gk-sep">=====================｡*</div>
+<div class="gk-msg">{{msg}}</div>
+<div class="gk-mood"><img src="${S}heart_pink.gif" alt="">今日の気分 {{mood}}<img src="${S}heart_pink.gif" alt=""></div>
+<div class="gk-arw"><img src="${S}arrow_pink.gif" alt="">ﾒﾆｭｰゎこちら<img src="${S}arrow_pink.gif" alt=""></div>
+[MENU]<a class="gk-b{{off}}" href="{{href}}">{{enmix}}</a>[/MENU]
+<div class="gk-ln"><img src="${S}line_star.gif" alt=""></div>
+<div class="gk-h"><img src="${S}star_pink.gif" alt="">UPDATE<img src="${S}star_pink.gif" alt=""></div>
+[UPDATE]
+<div class="gk-sep2"><b>Ⅲ</b> Ⅱ <b>Ⅲ</b> Ⅱ <b>Ⅲ</b></div>
+<div class="gk-cnt">あなたは<br>[COUNTER]<br>人目っ!</div>
+<div class="gk-box" data-need="rule"><div class="gk-bx">┏━━━♡━━━┓</div>{{rule}}<div class="gk-bx">┗━━━━━━━┛</div></div>
+[KIRI]
+[ACTS]
+[SONG]
+<div class="gk-box gk-realbox">[REAL]</div>
+<div class="gk-h"><img src="${S}ribbon_pink.gif" alt="">相互ﾘﾝｸ<img src="${S}ribbon_pink.gif" alt=""></div>
+[LINKS]
+[TAGS]
+<div class="gk-ln"><img src="${S}line_dot.gif" alt=""></div>
+<div class="gk-th"><img src="${S}usagi.gif" alt=""><img src="${S}thanks.gif" alt="THANKS"><img src="${S}usagi.gif" alt=""></div>
+[FOOT]
+</div></div>`};
+TPLH.yume={html:`<div class="ym-sky">
+<div class="ym-top"><img src="${TP('yume')}cloud.gif" alt=""><img src="${TP('yume')}kira.gif" alt=""><img src="${TP('yume')}cloud.gif" alt=""></div>
+<div class="ym-ttl">{{title}}</div>
+<div class="ym-sub">{{sub}}</div>
+[PHOTO]
+<div class="ym-mood">☁ きょうのきぶん {{mood}} ☁</div>
+<div class="ym-card">{{msg}}</div>
+<div class="ym-ln"></div>
+<div class="ym-h"><img src="${TP('yume')}kira.gif" alt="">めにゅー<img src="${TP('yume')}kira.gif" alt=""></div>
+[MENU]<a class="ym-b{{off}}" href="{{href}}">{{label}}</a>[/MENU]
+<div class="ym-poem" data-need="poem">{{poem}}</div>
+<div class="ym-h"><img src="${S}star_pink.gif" alt="">おしらせ<img src="${S}star_pink.gif" alt=""></div>
+[UPDATE]
+<div class="ym-cnt"><img src="${S}moon.gif" alt=""> ゆめのかず [COUNTER] <img src="${S}moon.gif" alt=""></div>
+[KIRI]
+<div class="ym-rule" data-need="rule">{{rule}}</div>
+[ACTS]
+[SONG]
+<div class="ym-card ym-realbox">[REAL]</div>
+<div class="ym-h"><img src="${S}heart_purple.gif" alt="">おともだち<img src="${S}heart_blue.gif" alt=""></div>
+[LINKS]
+[TAGS]
+<div class="ym-mq">{{marquee}}</div>
+<div class="ym-ln"></div>
+[FOOT]
+</div>`};
+TPLH.jirai={html:`<div class="jr-wrap">
+<div class="jr-lace"></div>
+<div class="jr-ttl"><img src="${TP('jirai')}ribbon.gif" alt=""><span>{{title}}</span><img src="${TP('jirai')}ribbon.gif" alt=""></div>
+<div class="jr-sub">{{sub}}</div>
+<div class="jr-lace"></div>
+[MENU]<a class="jr-tab{{off}}" href="{{href}}">{{label}}</a>[/MENU]
+[PHOTO]
+<div class="jr-mq">{{marquee}}</div>
+<div class="jr-msg">{{msg}}</div>
+<div class="jr-mood"><img src="${TP('jirai')}heart.gif" alt=""> きょうのきぶん {{mood}} <img src="${TP('jirai')}heart.gif" alt=""></div>
+<div class="jr-card"><div class="jr-ch"><img src="${TP('jirai')}cross.png" alt=""> diary <img src="${TP('jirai')}cross.png" alt=""></div>[UPDATE]</div>
+<div class="jr-poem" data-need="poem">{{poem}}</div>
+<div class="jr-cnt">[COUNTER]<span>hit♡</span></div>
+[KIRI]
+<div class="jr-rule" data-need="rule"><img src="${TP('jirai')}ribbon.gif" alt=""><div>{{rule}}</div></div>
+[ACTS]
+[SONG]
+<div class="jr-card jr-realbox">[REAL]</div>
+<div class="jr-card"><div class="jr-ch"><img src="${TP('jirai')}cross.png" alt=""> link <img src="${TP('jirai')}cross.png" alt=""></div>[LINKS]</div>
+[TAGS]
+<div class="jr-lace"></div>
+[FOOT]
+</div>`};
+TPLH.pop={html:`<div class="pp-hd"><img src="${TP('pop')}star.gif" alt=""><span>{{title}}</span><img src="${TP('pop')}star.gif" alt=""></div>
+<div class="pp-sub">{{sub}}</div>
+<div class="pp-zig"></div>
+<div class="pp-mq">{{marquee}}</div>
+[MENU]<a class="pp-c{{off}}" href="{{href}}"><b>{{n}}</b>{{label}}</a>[/MENU]
+<div class="pp-zig"></div>
+[PHOTO]
+<div class="pp-bub">{{msg}}</div>
+<div class="pp-mood">今日のひとこと <b>{{mood}}</b></div>
+<div class="pp-box"><div class="pp-bh">NEW!!</div>[UPDATE]</div>
+<div class="pp-poem" data-need="poem">{{poem}}</div>
+<div class="pp-cnt">TOTAL [COUNTER]</div>
+[KIRI]
+<div class="pp-rule" data-need="rule">{{rule}}</div>
+[ACTS]
+[SONG]
+<div class="pp-box pp-realbox">[REAL]</div>
+<div class="pp-box"><div class="pp-bh pp-bh2">LINK</div>[LINKS]</div>
+[TAGS]
+<div class="pp-zig"></div>
+[FOOT]`};
+TPLH.street={html:`<div class="st-top"><img class="st-cr" src="${TP('street')}crown.gif" alt=""></div>
+<div class="st-ttl">{{title}}</div>
+<div class="st-drip"></div>
+<div class="st-sub">{{sub}}</div>
+<div class="st-mq">{{marquee}}</div>
+[PHOTO]
+[MENU]<a class="st-t{{off}}" href="{{href}}">{{en2}}</a>[/MENU]
+<div class="st-chain"></div>
+<div class="st-msg">{{msg}}</div>
+<div class="st-mood"><img src="${TP('street')}splat.gif" alt=""> MOOD {{mood}}</div>
+<div class="st-h">NEW<img src="${TP('street')}star.gif" alt=""></div>
+[UPDATE]
+<div class="st-poem" data-need="poem">{{poem}}</div>
+<div class="st-cnt">VISITORS<br>[COUNTER]</div>
+[KIRI]
+<div class="st-rule" data-need="rule">{{rule}}</div>
+[ACTS]
+[SONG]
+<div class="st-box st-realbox">[REAL]</div>
+<div class="st-h">CREW<img src="${TP('street')}crown.gif" alt=""></div>
+[LINKS]
+[TAGS]
+<div class="st-chain"></div>
+[FOOT]`};
+TPLH.kr={html:`<div class="kr-hd"><img class="kr-tp" src="${TP('kr')}tape_pink.png" alt=""><div class="kr-ttl">{{title}}</div><div class="kr-sub">{{sub}}</div></div>
+<div class="kr-hi"><img src="${TP('kr')}heart.gif" alt=""> 안녕 <img src="${TP('kr')}bear.gif" alt=""> 반가워 <img src="${TP('kr')}heart.gif" alt=""></div>
+<div class="kr-pol" data-need="icon"><img class="kr-t1" src="${TP('kr')}tape_blue.png" alt="">[PHOTO]<img class="kr-t2" src="${TP('kr')}tape_yel.png" alt=""></div>
+<div class="kr-mood">오늘의 기분 · きょうの気分 <b>{{mood}}</b></div>
+<div class="kr-note">{{msg}}</div>
+[MENU]<a class="kr-lb{{off}}" href="{{href}}">{{label}}</a>[/MENU]
+<div class="kr-mq">{{marquee}}</div>
+<div class="kr-todo"><div class="kr-th"><img src="${TP('kr')}star.gif" alt=""> new · to do list</div>[UPDATE]</div>
+<div class="kr-poem" data-need="poem"><img class="kr-tp2" src="${TP('kr')}tape_mint.png" alt="">{{poem}}</div>
+<div class="kr-cnt"><img src="${TP('kr')}kira.gif" alt=""> 방문자 [COUNTER] <img src="${TP('kr')}kira.gif" alt=""></div>
+[KIRI]
+<div class="kr-rule" data-need="rule">{{rule}}</div>
+[ACTS]
+[SONG]
+<div class="kr-todo kr-realbox">[REAL]</div>
+<div class="kr-fr"><div class="kr-th"><img src="${TP('kr')}heart.gif" alt=""> 친구 · friends</div>[LINKS]</div>
+[TAGS]
+[FOOT]`};
+TPLH.voc={html:`<div class="vc-hd"><img src="${TP('voc')}eq.gif" alt=""><div class="vc-ttl">{{title}}</div><img src="${TP('voc')}eq.gif" alt=""></div>
+<div class="vc-sub">{{sub}}</div>
+<div class="vc-wave"></div>
+<div class="vc-np"><span class="vc-npl"><img src="${TP('voc')}play.gif" alt=""> NOW PLAYING</span>{{marquee}}</div>
+[PHOTO]
+<div class="vc-msg">{{msg}}</div>
+<div class="vc-h">PLAYLIST</div>
+[MENU]<a class="vc-tr{{off}}" href="{{href}}"><span class="vc-n">{{n}}</span><span class="vc-t">{{en2}}</span><span class="vc-l">{{label}}</span></a>[/MENU]
+<div class="vc-mood">MOOD : {{mood}}</div>
+<div class="vc-h">UPLOAD</div>
+[UPDATE]
+<div class="vc-poem" data-need="poem">{{poem}}</div>
+<div class="vc-cnt">再生数 [COUNTER]</div>
+[KIRI]
+<div class="vc-rule" data-need="rule">{{rule}}</div>
+[ACTS]
+[SONG]
+<div class="vc-box vc-realbox">[REAL]</div>
+<div class="vc-h">FRIENDS</div>
+[LINKS]
+[TAGS]
+<div class="vc-wave"></div>
+[FOOT]`};
+TPLH.y2k={html:`<div class="yk-win"><div class="yk-bar"><span>{{title}}</span><i>_ □ ×</i></div><div class="yk-body"><div class="yk-sub">{{sub}}</div>[PHOTO]<div class="yk-msg">{{msg}}</div></div></div>
+[MENU]<a class="yk-ic{{off}}" href="{{href}}"><i></i>{{en2}}</a>[/MENU]
+<div class="yk-win"><div class="yk-bar"><span>status.txt</span><i>_ □ ×</i></div><div class="yk-body"><div class="yk-mood">MOOD: {{mood}}</div><div class="yk-poem" data-need="poem">{{poem}}</div></div></div>
+<div class="yk-win"><div class="yk-bar"><span>new_entry.log</span><i>_ □ ×</i></div><div class="yk-body">[UPDATE]</div></div>
+<div class="yk-cnt"><img src="${TP('y2k')}kira.gif" alt=""> visitor: [COUNTER] <img src="${TP('y2k')}kira.gif" alt=""></div>
+[KIRI]
+<div class="yk-win" data-need="rule"><div class="yk-bar"><span>readme.txt</span><i>_ □ ×</i></div><div class="yk-body yk-rule">{{rule}}</div></div>
+[ACTS]
+[SONG]
+<div class="yk-win yk-realbox"><div class="yk-bar"><span>real.txt</span><i>_ □ ×</i></div><div class="yk-body">[REAL]</div></div>
+<div class="yk-win"><div class="yk-bar"><span>links.url</span><i>_ □ ×</i></div><div class="yk-body">[LINKS]</div></div>
+[TAGS]
+<div class="yk-task"><span class="yk-start">start</span>{{marquee}}</div>
+[FOOT]`};
+/* ｷﾞｬﾙにもﾎﾟｴﾑとぉ約束の欄 */
+TPLH.gal.html=TPLH.gal.html.replace('<div class="tg-msg">{{msg}}</div>','<div class="tg-msg">{{msg}}</div>\n<div class="tg-poem" data-need="poem">{{poem}}</div>').replace('[KIRI]','[KIRI]\n<div class="tg-box" data-need="rule"><div class="tg-rule">{{rule}}</div></div>');
+/* 1文字ずつ色を変える（ガラケー王道のﾎﾑﾍﾟ名） */
+var RBC=['#ff3d9a','#ff9500','#e6b800','#2fbf4f','#1ea7e6','#7a5cff','#ff5fd0'];
+function titleC(){var v=String(D.title||''),i=0;return Array.from(v).map(function(c){if(/\s/.test(c))return c;return '<span style="color:'+RBC[(i++)%RBC.length]+'">'+esc(c)+'</span>'}).join('')}
+/* 半角と全角を1文字ずつまぜた英字（当時のﾒﾆｭｰの書き方） */
+function enMix(s){return Array.from(String(s)).map(function(c,i){var o=c.charCodeAt(0);if(!/[A-Za-z]/.test(c))return c;c=i%3===1?c.toUpperCase():c.toLowerCase();return i%2?String.fromCharCode(c.charCodeAt(0)+0xFEE0):c}).join('')}
+/* ﾎﾟｴﾑとぉ約束の初期文面（% ゎﾆｯｸﾈｰﾑ） */
+(function(){var P={
+ garake:["[c=#ff69b4]毎日[/c]が\nｷﾗｷﾗしてる[c=#87cefa]ﾜｹ[/c]じゃないけど\nここに来たら\nちょっとだけ[c=#ffa500]元気[/c]になれる\nそんな場所に[c=#ff1493]したいな[/c]","ｷﾘ番ゎ 100・500・777・1000☆\n踏んだらBBSで報告してね\n\n無断ﾘﾝｸ・無断転載ゎきんし\n荒らしゎｽﾙｰでおねがい\n相互ﾘﾝｸゎBBSからどうぞ♪"],
+ gal:["ｷﾞｬﾙゎ[c=#ff2e97]気合い[/c]★\n盛れてない日でも\n[big]ﾒﾝﾀﾙゎ盛る[/big]!!","ｷﾘ番ゎ777☆ 踏んだら即報告!!\n絡み・相互ﾘﾝｸ大歓迎♪\nﾊﾟｸﾘ・ｱﾗｼゎ通報するょ"],
+ yume:["そらのうえに\nちいさな[c=#b46cff]おへや[/c]があって\nすきなものだけ\nならべておくの☆","きりばんゎ 100と500と1000\nふんだら びーびーえすで おしえてね\nむだんてんさいゎ しないでね"],
+ jirai:["かわいいって\n言われたい日も\n言われたくない日も\n[c=#ff8fc0]ﾘﾎﾞﾝ[/c]だけは結んでる","ｷﾘ番ゎ333と1000\n踏んだらBBSで教えてね♡\n無断転載・ｽｸｼｮ晒しゎきんし\n仲良くしてくれる人ゎ相互ﾘﾝｸ募集中"],
+ pop:["今日も[c=#ff4fa3]元気[/c]!!\n明日も[c=#2ec4ff]元気[/c]!!\nたぶん!!","★ｷﾘ番★ 100・500・1000\n踏んだらBBSに書いてね!!\n無断転載ﾀﾞﾒ!! 相互ﾘﾝｸOK!!"],
+ street:["夜の高架下\nｽﾌﾟﾚｰの匂いと\n[c=#ffd21f]低音[/c]だけ\nあればいい","ｷﾘ番 1000 踏んだらBBSで\n無断転載NG\n相互ﾘﾝｸゎ声かけて"],
+ kr:["오늘도 수고했어♡\n(きょうもおつかれさま)\nちいさい[c=#ff6f9f]すき[/c]を\nあつめてる途中","ｷﾘ番ゎ1000♡\n踏んだらBBSで教えてね\n写真の無断使用ゎきんし\n相互ﾘﾝｸゎBBSから"],
+ voc:["誰かのｲﾔﾎﾝの中で\n3分だけ\n[c=#28e0ff]生きられたら[/c]\nそれでいい","ｷﾘ番ゎ3939(ｻﾝｷｭｰ)♪\n踏んだらBBSで報告してね\n曲の無断転載・自作発言ゎきんし"],
+ y2k:["> hello world\n> このﾍﾟｰｼﾞゎ\n> [c=#1a3fd6]工事中[/c]です..._","# KIRIBAN : 2000\n# 無断転載きんし\n# 相互ﾘﾝｸゎ BBS まで"]};
+ Object.keys(P).forEach(function(k){if(TPL[k]&&TPL[k].txt){TPL[k].txt.poem=P[k][0];TPL[k].txt.rule=P[k][1];TPL[k].txt.msg=TPL[k].txt.msg.replace(/\n\n↓[^\n]*↓$/,'')}})})();
+
+var SLOTN={poem:'ﾎﾟｴﾑ',rule:'ぉ約束（ｷﾘ番など）',title:'ﾎﾑﾍﾟ名',sub:'ﾎﾑﾍﾟ名の下のひとこと',marquee:'流れる文字',mood:'今日の気分',msg:'TOPの文',photo:'TOP写真',menu:'ﾒﾆｭｰ',opts:'ｶｳﾝﾀｰ・拍手・曲',tags:'タグ'};
 function isT(){return !!(D&&TPLH[D.tpl])}
 function eslot(k,inner,block){if(!ED)return inner;var tg=block?'div':'span';
   return '<'+tg+' class="es" data-slot="'+k+'" role="button" tabindex="0" aria-label="'+esc(SLOTN[k]||k)+'を編集">'+(inner||'<i class="eph">＋'+esc(SLOTN[k]||'')+'</i>')+'</'+tg+'>'}
@@ -975,11 +1177,13 @@ var TB={
  TAGS:function(){var t=cTags();return ED?eslot('tags',t||'<i class="eph">＋タグ</i>',1):t},
  FOOT:function(){return cFoot()}};
 function renderT(id){var h=TPLH[id].html;
-  if(!ED&&!D.mood)h=h.replace(/<div class="tg-mood">[^\n]*?<\/div>/,'');
+  if(!ED&&!D.mood)h=h.replace(/<div class="[a-z]{2}-mood">[^\n]*?<\/div>/,'');
+  h=h.replace(/^.*data-need="(\w+)".*$\n?/gm,function(m,k){return (!ED&&!(k==='icon'?iconOk():String(D[k]||'').trim()))?'':m});
+  h=h.replace(/\{\{titlec\}\}/g,function(){return eslot('title',titleC())});
   h=h.replace(/\[MENU\]([\s\S]*?)\[\/MENU\]/,function(m,it){var s=menuItems().map(function(x,i){
-      return it.replace(/\{\{href\}\}/g,'#'+esc(x.k)).replace(/\{\{en\}\}/g,cE(x)).replace(/\{\{label\}\}/g,mlab(x)).replace(/\{\{desc\}\}/g,mdesc(x)).replace(/\{\{n\}\}/g,('0'+(i+1)).slice(-2)).replace(/\{\{color\}\}/g,BARC[i%BARC.length]).replace(/\{\{off\}\}/g,x.on?'':' t-off')}).join('');
+      return it.replace(/\{\{href\}\}/g,'#'+esc(x.k)).replace(/\{\{en\}\}/g,cE(x)).replace(/\{\{label\}\}/g,mlab(x)).replace(/\{\{desc\}\}/g,mdesc(x)).replace(/\{\{n\}\}/g,('0'+(i+1)).slice(-2)).replace(/\{\{color\}\}/g,BARC[i%BARC.length]).replace(/\{\{off\}\}/g,x.on?'':' t-off').replace(/\{\{en2\}\}/g,MEN[x.k]?cE(x):mlab(x)).replace(/\{\{enmix\}\}/g,esc(enMix(MEN[x.k]||x.l||'Page')))}).join('');
     return eslot('menu','<div class="t-menu">'+s+'</div>',1)});
-  h=h.replace(/\{\{(title|sub|marquee|mood|msg)\}\}/g,function(m,k){return eslot(k,tval(k),k==='msg'||k==='marquee')});
+  h=h.replace(/\{\{(title|sub|marquee|mood|msg|poem|rule)\}\}/g,function(m,k){return eslot(k,tval(k),k==='msg'||k==='marquee'||k==='poem'||k==='rule')});
   h=h.replace(/\[(PHOTO|UPDATE|REAL|COUNTER|KIRI|ACTS|SONG|LINKS|TAGS|FOOT)\]/g,function(m,k){return TB[k]()});
   if(D.design&&D.design.head!=='auto')h=h.replace(/<div class="tg-h"><img[^>]*alt="([^"]*)"[^>]*><\/div>/g,'<div class="tg-h">$1</div>');
 return '<div class="tpl tpl-'+id+'">'+h+'</div>'}

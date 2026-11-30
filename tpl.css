@@ -1,0 +1,224 @@
+/* ===== テンプレ（HTML型）9種類の見た目：2026-11-30 作り直し ===== */
+.tpl img{image-rendering:pixelated;vertical-align:middle}
+.tpl [data-need]:empty{display:none}
+.tpl .t-menu{margin:8px auto}
+/* ---------------- ガラケー王道（240px白枠・当時の書き方） ---------------- */
+:root[data-tpl="garake"] body{background-color:#ffe6f2;background-image:radial-gradient(#ffb3d6 2px,transparent 2.6px),radial-gradient(#fff 1.5px,transparent 2px);background-size:16px 16px,16px 16px;background-position:0 0,8px 8px}
+.tpl-garake{color:#555}
+.tpl-garake a{color:#ff3d9a}
+.tpl-garake .gk-fr{width:100%;max-width:300px;margin:4px auto;border:4px solid #ff0066;background:#fff;box-shadow:0 0 0 3px #ffcc00,0 0 0 6px #66cc33}
+.tpl-garake .gk-td{border:1px solid #ff6633;margin:4px;padding:12px 8px}
+.tpl-garake .gk-ttl{font-size:16px;font-weight:bold;line-height:1.4}
+.tpl-garake .gk-sub{font-size:11px;margin:2px 0}
+.tpl-garake .gk-ln{margin:6px 0;line-height:0}.tpl-garake .gk-ln img{max-width:100%}
+.tpl-garake .t-ph img{max-width:160px;border:2px solid #ffb3d6}
+.tpl-garake .gk-mq{background:#ffee00;color:#ff0066;font-size:11px;margin:6px 0;padding:1px 0}
+.tpl-garake .gk-poem{font-size:12px;line-height:1.9;margin:10px 0;color:#c99}
+.tpl-garake .gk-sep{color:#ff99cc;font-size:11px;letter-spacing:-1px;overflow:hidden;white-space:nowrap}
+.tpl-garake .gk-msg{line-height:1.8;margin:8px 0}
+.tpl-garake .gk-mood{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;margin:6px 0}
+.tpl-garake .gk-arw{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#ff3d9a;margin:10px 0 4px}
+.tpl-garake .t-menu{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:220px}
+.tpl-garake .gk-b{display:block;padding:3px 0;border:1px solid #ff99cc;background:#fff0f7;color:#ff3d9a;text-decoration:none;font-size:13px}
+.tpl-garake .gk-b:nth-child(4n+2),.tpl-garake .gk-b:nth-child(4n+3){background:#f0f8ff;border-color:#99ccff;color:#3399ff}
+.tpl-garake .gk-h{display:flex;align-items:center;justify-content:center;gap:4px;color:#ff66cc;font-weight:bold;margin:10px 0 4px;letter-spacing:.1em}
+.tpl-garake .gk-sep2{font-size:12px;color:#99ccff;margin:8px 0}.tpl-garake .gk-sep2 b{color:#ff99cc;font-weight:normal}
+.tpl-garake .gk-cnt{font-size:12px;line-height:1.8;margin:8px 0}
+.tpl-garake .t-d{background:url(img/tpl/garake/digits.png) no-repeat}
+.tpl-garake .gk-box{font-size:11px;line-height:1.8;margin:8px 0;color:#ff6699}
+.tpl-garake .gk-bx{color:#ff99cc;white-space:nowrap}
+.tpl-garake .gk-realbox:not(:has(.t-real)){display:none}
+.tpl-garake .gk-th{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0}
+.tpl-garake .c-foot{font-size:9px;opacity:.7}
+/* ---------------- ゆめかわ（空のおへや） ---------------- */
+:root[data-tpl="yume"] body{background-color:#e9e4ff;background-image:linear-gradient(180deg,#ffe3f3 0%,#e7f2ff 45%,#efe6ff 100%);background-attachment:fixed}
+:root[data-tpl="yume"] .screen{background:transparent;border:0;box-shadow:none}
+.tpl-yume{color:#7a6aa8}
+.tpl-yume a{color:#b46cff}
+.tpl-yume .ym-sky{background:rgba(255,255,255,.72);border-radius:26px;padding:12px 10px 14px;box-shadow:0 0 0 3px #fff,0 0 0 6px #e3d4ff}
+.tpl-yume .ym-top{display:flex;align-items:center;justify-content:center;gap:8px}
+.tpl-yume .ym-ttl{font-size:17px;color:#b46cff;text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff,0 0 8px #ffd1f0;margin:4px 0}
+.tpl-yume .ym-sub{font-size:11px;color:#ff8fcb}
+.tpl-yume .t-ph img{max-width:150px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #ffc4e6}
+.tpl-yume .ym-mood{font-size:11px;margin:8px 0;color:#8fb8ff}
+.tpl-yume .ym-card{background:#fff;border-radius:16px;padding:12px 10px;margin:8px 4px;line-height:1.8;box-shadow:inset 0 0 0 2px #ffe0f2}
+.tpl-yume .ym-realbox:not(:has(.t-real)){display:none}
+.tpl-yume .ym-ln{height:6px;margin:8px 0;background:url(img/tpl/yume/line.png) repeat-x center/36px 6px}
+.tpl-yume .ym-h{display:flex;align-items:center;justify-content:center;gap:6px;color:#b46cff;margin:10px 0 4px;letter-spacing:.1em}
+.tpl-yume .t-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:250px}
+.tpl-yume .ym-b{display:block;padding:6px 0;border-radius:999px;color:#7a5cff;text-decoration:none;font-size:12px;background:#ffe6f5;box-shadow:inset 0 -3px 0 rgba(180,108,255,.15)}
+.tpl-yume .ym-b:nth-child(3n+2){background:#e3f1ff;color:#4f8fe6}.tpl-yume .ym-b:nth-child(3n+3){background:#fff6cc;color:#d49a00}
+.tpl-yume .ym-poem{margin:12px 0;line-height:2;color:#c18be6;font-size:12px}
+.tpl-yume .ym-cnt{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;margin:10px 0}
+.tpl-yume .t-d{background:url(img/tpl/yume/digits.png) no-repeat}
+.tpl-yume .ym-rule{font-size:11px;line-height:1.8;margin:8px 0;border:2px dashed #e3d4ff;border-radius:12px;padding:6px}
+.tpl-yume .ym-mq{font-size:11px;color:#ff8fcb;margin:8px 0}
+/* ---------------- 地雷系・量産型（黒×ﾋﾟﾝｸ・ﾚｰｽとﾘﾎﾞﾝ） ---------------- */
+:root[data-tpl="jirai"] body{background-color:#140009;background-image:repeating-linear-gradient(90deg,#1c000e 0 14px,#140009 14px 28px)}
+.tpl-jirai{color:#ffd9ea}
+.tpl-jirai a{color:#ff8fc0}
+.tpl-jirai .jr-wrap{border:1px solid #5a1b38;padding:8px 6px 12px;background:#0b0006}
+.tpl-jirai .jr-lace{height:8px;margin:4px 0;background:url(img/tpl/jirai/lace.png) repeat-x 0 0/12px 8px}
+.tpl-jirai .jr-ttl{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;color:#ffb3d1;margin:6px 0 2px}
+.tpl-jirai .jr-sub{font-size:11px;color:#ff8fc0}
+.tpl-jirai .t-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:10px 0;border-top:1px solid #ff8fc0;border-bottom:1px solid #ff8fc0}
+.tpl-jirai .jr-tab{padding:5px 8px;font-size:11px;color:#ffd9ea;text-decoration:none;letter-spacing:.05em}
+.tpl-jirai .jr-tab+.jr-tab{border-left:1px dotted #ff8fc0}
+.tpl-jirai .t-ph img{max-width:150px;border:2px solid #ffb3d1;outline:4px double #ff8fc0;outline-offset:3px}
+.tpl-jirai .jr-mq{background:#2a0017;color:#ffb3d1;font-size:11px;margin:10px 0}
+.tpl-jirai .jr-msg{line-height:1.9;margin:10px 0}
+.tpl-jirai .jr-mood{font-size:11px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:4px}
+.tpl-jirai .jr-card{border:1px solid #ff8fc0;border-radius:10px;margin:10px 4px;padding:6px 8px}
+.tpl-jirai .jr-realbox:not(:has(.t-real)){display:none}
+.tpl-jirai .jr-ch{display:flex;align-items:center;justify-content:center;gap:6px;color:#ff8fc0;font-size:12px;letter-spacing:.15em;margin-bottom:4px}
+.tpl-jirai .jr-poem{font-size:12px;line-height:2;color:#ffb3d1;margin:12px 0}
+.tpl-jirai .jr-cnt{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#ff8fc0;margin:10px 0}
+.tpl-jirai .t-d{background:url(img/tpl/jirai/digits.png) no-repeat}
+.tpl-jirai .jr-rule{font-size:11px;line-height:1.8;background:#2a0017;border-radius:10px;padding:6px;margin:8px 4px}
+/* ---------------- ポップ（色ﾌﾞﾛｯｸの表ﾒﾆｭｰ） ---------------- */
+:root[data-tpl="pop"] body{background-color:#fff27a;background-image:linear-gradient(45deg,#ffe14d 25%,transparent 25%,transparent 75%,#ffe14d 75%),linear-gradient(45deg,#ffe14d 25%,transparent 25%,transparent 75%,#ffe14d 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+:root[data-tpl="pop"] .screen{border:3px solid #1a1a1a;box-shadow:6px 6px 0 #ff4fa3}
+.tpl-pop{color:#1a1a1a}
+.tpl-pop a{color:#ff2b7a}
+.tpl-pop .pp-hd{display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:bold;color:#fff;margin:4px 0}
+.tpl-pop .pp-hd span{background:#ff4fa3;padding:2px 8px;border:2px solid #1a1a1a;border-radius:8px;box-shadow:3px 3px 0 #2ec4ff}
+.tpl-pop .pp-sub{font-size:11px;margin:6px 0;color:#ff2b7a}
+.tpl-pop .pp-zig{height:8px;margin:8px 0;background:url(img/tpl/pop/zig.png) repeat-x 0 0/24px 8px}
+.tpl-pop .pp-mq{background:#1a1a1a;color:#ffd400;font-size:11px;margin:6px 0}
+.tpl-pop .t-menu{display:grid;grid-template-columns:1fr 1fr;border:2px solid #1a1a1a;max-width:280px;gap:0}
+.tpl-pop .pp-c{display:flex;align-items:center;gap:6px;padding:6px;font-size:12px;color:#1a1a1a;text-decoration:none;border:1px solid #1a1a1a;text-align:left}
+.tpl-pop .pp-c b{display:inline-block;min-width:20px;text-align:center;background:#fff;border-radius:50%;font-size:10px}
+.tpl-pop .pp-c:nth-child(4n+1){background:#ff9ccc}.tpl-pop .pp-c:nth-child(4n+2){background:#8fe0ff}.tpl-pop .pp-c:nth-child(4n+3){background:#b6f28c}.tpl-pop .pp-c:nth-child(4n+4){background:#ffe066}
+.tpl-pop .t-ph img{max-width:150px;border:3px solid #1a1a1a;transform:rotate(-3deg);box-shadow:4px 4px 0 #ffd400}
+.tpl-pop .pp-bub{position:relative;background:#fff;border:2px solid #1a1a1a;border-radius:16px;padding:10px;margin:14px 8px 8px;line-height:1.8}
+.tpl-pop .pp-bub::after{content:"";position:absolute;left:30px;bottom:-10px;border:8px solid transparent;border-top-color:#1a1a1a}
+.tpl-pop .pp-mood{font-size:12px;margin:12px 0 6px}
+.tpl-pop .pp-box{border:2px solid #1a1a1a;margin:10px 4px;padding:0 6px 6px;background:#fff}
+.tpl-pop .pp-realbox:not(:has(.t-real)){display:none}
+.tpl-pop .pp-bh{background:#2ec4ff;color:#fff;font-weight:bold;margin:0 -6px 6px;padding:2px;border-bottom:2px solid #1a1a1a;letter-spacing:.2em}
+.tpl-pop .pp-bh2{background:#7ee04a}
+.tpl-pop .pp-poem{font-size:13px;font-weight:bold;line-height:1.7;margin:10px 0}
+.tpl-pop .pp-cnt{font-weight:bold;font-size:12px;margin:8px 0}
+.tpl-pop .t-d{background:url(img/tpl/pop/digits.png) no-repeat}
+.tpl-pop .pp-rule{font-size:11px;line-height:1.8;background:#fff6b3;border:2px dashed #1a1a1a;padding:6px;margin:8px 4px}
+/* ---------------- ストリート（B系×ｸﾞﾗﾌｨﾃｨ） ---------------- */
+:root[data-tpl="street"] body{background:#3a3a3d url(img/tpl/street/wall.png) 0 0/40px 20px}
+:root[data-tpl="street"] .screen{background:#141416;border:0;border-left:0;box-shadow:0 0 0 3px #000,0 0 0 5px #e8b923}
+.tpl-street{color:#f2f2f2}
+.tpl-street a{color:#ffd21f}
+.tpl-street .st-top{line-height:0;margin-top:4px}.tpl-street .st-cr{width:52px;height:40px}
+.tpl-street .st-ttl{font-size:24px;font-weight:900;line-height:1.2;color:#ff2b8a;letter-spacing:.02em;transform:rotate(-3deg);margin:2px 0;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,4px 4px 0 #000,0 0 14px #ff2b8a}
+.tpl-street .st-drip{height:16px;margin:2px 0;background:url(img/tpl/street/drip.png) repeat-x 0 0/40px 16px}
+.tpl-street .st-sub{font-size:12px;color:#3df2ff;font-weight:bold;letter-spacing:.1em}
+.tpl-street .st-mq{background:#000;color:#ffd21f;font-weight:bold;font-size:12px;margin:8px -4px;border-top:2px solid #e8b923;border-bottom:2px solid #e8b923;letter-spacing:.08em}
+.tpl-street .t-ph img{max-width:160px;border:4px solid #fff;transform:rotate(2deg);box-shadow:4px 4px 0 #000}
+.tpl-street .t-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;margin:14px 0}
+.tpl-street .st-t{display:inline-block;padding:4px 10px;font-weight:900;font-size:13px;text-decoration:none;color:#000;background:#ffd21f;border:2px solid #000;box-shadow:3px 3px 0 #000;transform:rotate(-4deg);letter-spacing:.06em}
+.tpl-street .st-t:nth-child(4n+2){background:#ff2b8a;color:#fff;transform:rotate(3deg)}
+.tpl-street .st-t:nth-child(4n+3){background:#3df2ff;transform:rotate(-2deg)}
+.tpl-street .st-t:nth-child(4n+4){background:#fff;transform:rotate(5deg)}
+.tpl-street .st-chain{height:8px;margin:10px 0;background:url(img/tpl/street/chain.png) repeat-x 0 0/14px 8px}
+.tpl-street .st-msg{background:#f2f2f2;color:#111;padding:10px;margin:10px 8px;line-height:1.8;transform:rotate(-1deg);box-shadow:4px 4px 0 #ff2b8a;text-align:left}
+.tpl-street .st-mood{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:bold;font-size:12px;color:#3df2ff;margin:8px 0}
+.tpl-street .st-h{display:flex;align-items:center;justify-content:center;gap:6px;font-size:18px;font-weight:900;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff2b8a;margin:14px 0 4px;letter-spacing:.1em}
+.tpl-street .st-h img{max-height:18px}
+.tpl-street .t-upd{text-align:left}
+.tpl-street .st-poem{font-size:13px;line-height:1.9;color:#ffd21f;margin:12px 0;font-weight:bold}
+.tpl-street .st-cnt{font-weight:900;letter-spacing:.2em;font-size:12px;margin:10px 0;color:#fff}
+.tpl-street .t-d{background:url(img/tpl/street/digits.png) no-repeat}
+.tpl-street .st-rule{font-size:11px;line-height:1.8;border:2px solid #e8b923;padding:6px;margin:8px 4px;color:#e8b923}
+.tpl-street .st-box{border:2px solid #fff;margin:8px 4px;padding:6px}
+.tpl-street .st-realbox:not(:has(.t-real)){display:none}
+/* ---------------- 韓国系（다꾸：方眼ノートにﾏｽｷﾝｸﾞﾃｰﾌﾟとｼｰﾙ） ---------------- */
+:root[data-tpl="kr"] body{background:#fffaf3 url(img/tpl/kr/grid.png) 0 0/16px 16px}
+:root[data-tpl="kr"] .screen{background:#fffefb;border:2px solid #2b2222;box-shadow:5px 5px 0 #ffc4d8;border-radius:6px}
+.tpl-kr{color:#2b2222}
+.tpl-kr a{color:#2b2222}
+.tpl-kr .kr-hd{position:relative;margin:14px 6px 6px;padding:14px 6px 8px;border:2px solid #2b2222;border-radius:14px;background:#ffeef4}
+.tpl-kr .kr-tp{position:absolute;top:-9px;left:50%;margin-left:-32px;width:64px;height:14px;transform:rotate(-3deg)}
+.tpl-kr .kr-ttl{font-size:17px;font-weight:bold;letter-spacing:.05em}
+.tpl-kr .kr-sub{font-size:11px;color:#ff6f9f;margin-top:2px}
+.tpl-kr .kr-hi{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin:8px 0;font-weight:bold}
+.tpl-kr .kr-pol{position:relative;display:inline-block;background:#fff;padding:8px 8px 28px;border:1px solid #e6dadd;box-shadow:2px 3px 8px rgba(0,0,0,.12);transform:rotate(-2deg);margin:12px 0}
+.tpl-kr .kr-pol .t-ph img{margin:0;max-width:150px}
+.tpl-kr .kr-t1{position:absolute;top:-7px;left:-14px;transform:rotate(-35deg);width:48px;height:12px}
+.tpl-kr .kr-t2{position:absolute;bottom:4px;right:-16px;transform:rotate(-30deg);width:48px;height:12px}
+.tpl-kr .kr-mood{font-size:11px;margin:6px 0}.tpl-kr .kr-mood b{font-weight:normal;background:#fff1a8;padding:0 4px}
+.tpl-kr .kr-note{background:#fff repeating-linear-gradient(transparent 0 23px,#ffd6e3 23px 24px);line-height:24px;padding:4px 10px 6px;margin:10px 6px;border:2px solid #2b2222;border-radius:10px;text-align:left}
+.tpl-kr .t-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;margin:12px 0}
+.tpl-kr .kr-lb{display:inline-block;padding:3px 12px;font-size:12px;text-decoration:none;color:#2b2222;background:#ffd6e5;border:2px solid #2b2222;border-radius:999px;box-shadow:2px 2px 0 #2b2222}
+.tpl-kr .kr-lb:nth-child(4n+2){background:#d6ecff}.tpl-kr .kr-lb:nth-child(4n+3){background:#fff1a8}.tpl-kr .kr-lb:nth-child(4n+4){background:#d4f5e2}
+.tpl-kr .kr-lb:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 #2b2222}
+.tpl-kr .kr-mq{font-size:11px;margin:8px 0;color:#ff6f9f;border-top:1px dashed #2b2222;border-bottom:1px dashed #2b2222}
+.tpl-kr .kr-todo,.tpl-kr .kr-fr{border:2px solid #2b2222;border-radius:12px;background:#fff;margin:12px 6px;padding:6px 8px;text-align:left}
+.tpl-kr .kr-realbox:not(:has(.t-real)){display:none}
+.tpl-kr .kr-th{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;border-bottom:2px dotted #ffc4d8;margin-bottom:4px;padding-bottom:2px}
+.tpl-kr .kr-todo .t-upd li::before{content:"☑ ";color:#ff6f9f}
+.tpl-kr .kr-poem{position:relative;background:#fff1a8;margin:18px 20px 10px;padding:14px 8px 8px;line-height:1.8;transform:rotate(1.5deg);box-shadow:2px 3px 0 rgba(0,0,0,.12)}
+.tpl-kr .kr-tp2{position:absolute;top:-7px;left:50%;margin-left:-28px;width:56px;height:12px}
+.tpl-kr .kr-cnt{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;margin:10px 0}
+.tpl-kr .t-d{background:url(img/tpl/kr/digits.png) no-repeat}
+.tpl-kr .kr-rule{font-size:11px;line-height:1.8;border:2px dashed #ffa5c3;border-radius:10px;padding:6px;margin:8px 6px}
+/* ---------------- ボカロ系（ﾌﾟﾚｲﾘｽﾄ） ---------------- */
+:root[data-tpl="voc"] .screen{border:1px solid #1d2c66;box-shadow:0 0 16px rgba(40,224,255,.35)}
+.tpl-voc{color:#d9f7ff}
+.tpl-voc a{color:#28e0ff}
+.tpl-voc .vc-hd{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px}
+.tpl-voc .vc-ttl{font-size:16px;color:#28e0ff;text-shadow:0 0 6px #28e0ff,2px 2px 0 #ff3dd4}
+.tpl-voc .vc-sub{font-size:11px;color:#ff8ae6}
+.tpl-voc .vc-wave{height:9px;margin:8px 0;background:url(img/tpl/voc/wave.png) repeat-x 0 0/32px 9px}
+.tpl-voc .vc-np{display:flex;align-items:center;gap:6px;background:#0f1640;border:1px solid #28e0ff;font-size:11px;margin:6px 0;padding:2px 6px;text-align:left}
+.tpl-voc .vc-npl{white-space:nowrap;color:#ff3dd4;display:flex;align-items:center;gap:3px}
+.tpl-voc .vc-np .t-mq{flex:1}
+.tpl-voc .t-ph img{max-width:150px;border:2px solid #28e0ff;box-shadow:0 0 10px #28e0ff}
+.tpl-voc .vc-msg{line-height:1.8;margin:10px 0}
+.tpl-voc .vc-h{font-size:12px;letter-spacing:.3em;color:#0a0e24;background:#28e0ff;margin:12px 0 4px;padding:1px 0}
+.tpl-voc .t-menu{display:block;margin:4px 0;border-top:1px solid #1d2c66}
+.tpl-voc .vc-tr{display:flex;align-items:center;gap:8px;padding:5px 6px;border-bottom:1px solid #1d2c66;color:#d9f7ff;text-decoration:none;font-size:12px;text-align:left}
+.tpl-voc .vc-tr:hover{background:#0f1640}
+.tpl-voc .vc-n{color:#ff3dd4;font-size:11px;min-width:18px}
+.tpl-voc .vc-t{color:#28e0ff;min-width:64px}
+.tpl-voc .vc-l{flex:1;text-align:right;font-size:11px;opacity:.85}
+.tpl-voc .vc-mood{font-size:11px;margin:8px 0;color:#ff8ae6}
+.tpl-voc .t-upd{text-align:left}
+.tpl-voc .vc-poem{font-size:12px;line-height:2;margin:12px 0;color:#9fefff}
+.tpl-voc .vc-cnt{font-size:11px;margin:10px 0}
+.tpl-voc .t-d{background:url(img/tpl/voc/digits.png) no-repeat}
+.tpl-voc .vc-rule{font-size:11px;line-height:1.8;border:1px dashed #28e0ff;padding:6px;margin:8px 4px}
+.tpl-voc .vc-box{border:1px solid #1d2c66;margin:8px 4px;padding:6px}
+.tpl-voc .vc-realbox:not(:has(.t-real)){display:none}
+/* ---------------- Y2K・サイバー（ｳｨﾝﾄﾞｳとﾃﾞｽｸﾄｯﾌﾟ） ---------------- */
+:root[data-tpl="y2k"] body{background-color:#7fa8d8;background-image:linear-gradient(180deg,#b9d3f5 0,#7fa8d8 100%);background-attachment:fixed}
+:root[data-tpl="y2k"] .screen{background:transparent;border:0;box-shadow:none}
+.tpl-y2k{color:#26304a}
+.tpl-y2k a{color:#1a3fd6}
+.tpl-y2k .yk-win{background:#eef2f9;border:2px solid;border-color:#fff #5a6a8a #5a6a8a #fff;box-shadow:1px 1px 0 #26304a;margin:10px 4px;text-align:left}
+.tpl-y2k .yk-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;background:linear-gradient(90deg,#1a3fd6,#8fb4ff);color:#fff;font-size:12px;padding:2px 4px;font-weight:bold}
+.tpl-y2k .yk-bar i{font-style:normal;font-size:10px;background:#dfe6f2;color:#26304a;padding:0 3px;border:1px solid #fff;border-right-color:#5a6a8a;border-bottom-color:#5a6a8a;white-space:nowrap}
+.tpl-y2k .yk-body{padding:8px;line-height:1.8}
+.tpl-y2k .yk-sub{font-size:11px;color:#1a3fd6;margin-bottom:4px}
+.tpl-y2k .t-ph img{max-width:140px;border:2px inset #dfe6f2;margin:4px 0}
+.tpl-y2k .t-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 2px;max-width:320px;margin:10px auto}
+.tpl-y2k .yk-ic{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#fff;text-decoration:none;text-shadow:1px 1px 0 #26304a}
+.tpl-y2k .yk-ic i{display:block;width:32px;height:32px;background:url(img/tpl/y2k/folder.png) center/32px 32px no-repeat;image-rendering:pixelated}
+.tpl-y2k .yk-ic:nth-child(8n+1) i{background-image:url(img/tpl/y2k/user.png)}
+.tpl-y2k .yk-ic:nth-child(8n+2) i{background-image:url(img/tpl/y2k/heart.png)}
+.tpl-y2k .yk-ic:nth-child(8n+3) i{background-image:url(img/tpl/y2k/pc.png)}
+.tpl-y2k .yk-ic:nth-child(8n+4) i{background-image:url(img/tpl/y2k/folder.png)}
+.tpl-y2k .yk-ic:nth-child(8n+5) i{background-image:url(img/tpl/y2k/star.png)}
+.tpl-y2k .yk-ic:nth-child(8n+6) i{background-image:url(img/tpl/y2k/mail.png)}
+.tpl-y2k .yk-ic:nth-child(8n+7) i{background-image:url(img/tpl/y2k/cd.png)}
+.tpl-y2k .yk-ic:nth-child(8n+8) i{background-image:url(img/tpl/y2k/globe.png)}
+.tpl-y2k .yk-ic:hover{background:rgba(26,63,214,.35)}
+.tpl-y2k .yk-mood{font-family:"Courier New",monospace;font-size:12px}
+.tpl-y2k .yk-poem,.tpl-y2k .yk-rule{font-size:12px;color:#1a3fd6;margin-top:4px}
+.tpl-y2k .yk-cnt{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#fff;text-shadow:1px 1px 0 #26304a;margin:8px 0}
+.tpl-y2k .t-d{background:url(img/tpl/y2k/digits.png) no-repeat}
+.tpl-y2k .yk-realbox:not(:has(.t-real)){display:none}
+.tpl-y2k .yk-task{display:flex;align-items:center;gap:6px;background:#dfe6f2;border-top:2px solid #fff;margin:12px -4px 4px;padding:3px 4px;font-size:11px;text-align:left}
+.tpl-y2k .yk-start{background:#dfe6f2;border:2px solid;border-color:#fff #5a6a8a #5a6a8a #fff;padding:0 6px;font-weight:bold;white-space:nowrap}
+.tpl-y2k .yk-task .t-mq{flex:1}
+.tpl-y2k .c-acts,.tpl-y2k .c-kiri,.tpl-y2k .c-tags,.tpl-y2k .c-foot{color:#fff;text-shadow:1px 1px 0 #26304a}
+/* ｷﾞｬﾙの追加欄 */
+.tpl-gal .tg-poem{font-size:12px;line-height:1.9;color:#ffb3d9;margin:8px 0}
+.tpl-gal .tg-rule{font-size:11px;line-height:1.8;color:#ffd6ec}
