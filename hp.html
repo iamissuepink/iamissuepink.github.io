@@ -192,7 +192,8 @@ body.ed{padding-bottom:210px}
 :root:not([data-tpl="garake"]) .sb{display:none}
 @media (max-width:460px){:root:not([data-tpl="garake"]) .phone{margin:0 0 90px}}
 /* --- ｷﾞｬﾙ（ﾋｮｳ柄×ｺﾞｰﾙﾄﾞ） --- */
-:root[data-tpl="gal"] body{background-color:#c9944a;background-image:radial-gradient(ellipse 8px 6px at 50% 50%,#7a4a10 0 40%,#2b1500 45% 70%,transparent 75%),radial-gradient(ellipse 6px 8px at 50% 50%,#7a4a10 0 40%,#2b1500 45% 70%,transparent 75%),radial-gradient(circle at 50% 50%,#2b1500 0 3px,transparent 3.5px);background-size:44px 40px,52px 48px,30px 34px;background-position:0 0,22px 20px,9px 26px}
+:root[data-tpl="gal"] body{background:#2b1500 url(img/tpl/gal/leo.jpg) 0 0/420px 420px repeat}
+@media (min-width:700px){:root[data-tpl="gal"] body{background-size:800px 800px}}
 :root[data-tpl="gal"] .screen{background:var(--card);border:4px double #d4a017;box-shadow:0 0 0 2px #000,0 0 18px rgba(255,215,0,.45)}
 :root[data-tpl="gal"] h1{background:linear-gradient(180deg,#fff6c2,#ffd700 45%,#b8860b 55%,#ffe58a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000) drop-shadow(3px 3px 0 #ff2e97);animation:none}
 :root[data-tpl="gal"] .marq{background:#000;color:#ffd700;border-top:1px solid #d4a017;border-bottom:1px solid #d4a017}
@@ -648,7 +649,7 @@ body .phone{margin-left:auto!important;margin-right:auto!important}
 <script src="ui.js?v=2"></script>
 <script src="db.js?v=18"></script>
 <script src="parts.js?v=2"></script>
-<script src="parts-css.js?v=1"></script>
+<script src="parts-css.js?v=2"></script>
 <script>
 (function(){
 var root=document.getElementById('root'),ui=document.getElementById('ui');
@@ -669,6 +670,113 @@ street:{n:'ストリート',skin:'street',menu:'list',counter:'hit',order:['titl
 kr:{n:'韓国系',skin:'kr',menu:'tabs',counter:'hit',order:['img','title','sub','ln:kr','msg','menu','mood','update','counter','acts','song','tags','foot']},
 voc:{n:'ボカロ系',skin:'voc',menu:'list',counter:'digit',order:['title','sub','marq','ln:eq','menu','ln:eq','img','msg','song','update','counter','acts','tags','foot']},
 y2k:{n:'Y2K・サイバー',skin:'y2k',menu:'icons',counter:'hit',order:['title','sub','img','menu','ln:dia','msg','update','counter','acts','song','tags','foot']}};
+/* ===== テンプレ別の文面（2026-11-30 追加） ===============
+   hp.html の var TPL={...}; の直後に貼る。
+   title の % はニックネームに置きかわる。
+   ======================================================= */
+TPL.garake.txt={  /* ガラケー王道 */
+ title:"☆★%のﾎﾑﾍﾟ★☆",
+ sub:"[c=#ff3d9a]ゆっくりしてってね[/c]",
+ marquee:"ようこそ(*´∀`*)ﾉ゛ 足あと残していってね☆ ｷﾘ番ふんだらBBSで報告おねがいします♪",
+ mood:"(*´∀`*)",
+ thanks:"拍手ありがと(*´∀`*)ﾉ\nまた遊びに来てね♪",
+ msg:"ﾖｳｺｿ(*´∀`*)ﾉ\n[big]%の[/big]\n[big][c=#ff3d9a]ﾎﾑﾍﾟ[/c][/big]へ\n\nのんびり更新中ﾃﾞｽ♪\n荒らしゎｽﾙｰでおねがい\n\n足あと・拍手\n[big][rb]大歓迎!![/rb][/big]\n\n↓ﾒﾆｭｰゎこちら↓",
+ qa:["名前", "ﾆｯｸﾈｰﾑ", "誕生日", "血液型", "趣味", "好きな食べ物", "ﾏｲﾌﾞｰﾑ", "最後に一言"]};
+
+TPL.gal.txt={  /* ギャル */
+ title:"★☆%のﾎﾑﾍﾟ☆★",
+ sub:"[c=#ff3d9a]ｱｸｾｽさんきゅ〜♪[/c]",
+ marquee:"ぃらっしゃぃ(ﾉ´∀｀*)ﾉ 絡み大歓迎だょ★ 足あと返しするから残してってね♪",
+ mood:"☆(ゝω・)v",
+ thanks:"拍手ぁりがと♪\nめっちゃうれしぃ(ﾉ´∀｀*)ﾉ\nまた来てね★",
+ msg:"ぁりがと(ﾉ´∀｀*)ﾉ\n[big][c=#ff3d9a]%[/c][/big]\nのﾎﾑﾍﾟだょ★\n\n[big]絡み大歓迎[/big]!!\n気軽にBBS書いてって♪\n\n足あとゎ[rb]ぜったい返す[/rb]\nから残してね☆\n\n↓ﾒﾆｭｰ↓",
+ qa:["名前", "ｱﾀﾞ名", "誕生日", "身長", "ﾒｲｸ", "好きなﾌﾞﾗﾝﾄﾞ", "好きなﾀｲﾌﾟ", "ひとこと"]};
+
+TPL.yume.txt={  /* ゆめかわ */
+ title:"*｡☆ %のおへや ☆｡*",
+ sub:"[c=#ff9ad5]ふわふわしてます[/c]",
+ marquee:"ようこそ(〃▽〃) ゆっくりしていってね♡ 足あとうれしいです♪",
+ mood:"(〃▽〃)",
+ thanks:"拍手ありがとう(〃▽〃)\nとってもうれしいです♡\nまた来てね",
+ msg:"ようこそ(〃▽〃)\n[big]%の[/big]\n[big][c=#ff9ad5]おへや[/c][/big]です\n\nすきなものを\nすこしずつ置いてます\n\nゆっくり見ていってね\n足あと・拍手\n[rb]うれしいです[/rb]♡\n\n↓めにゅー↓",
+ qa:["名前", "すきな色", "すきなおかし", "すきなｷｬﾗ", "ねるじかん", "さいきんのゆめ", "ほしいもの", "ひとこと"]};
+
+TPL.jirai.txt={  /* 地雷系・量産型 */
+ title:"♡⸝⸝ %のﾎﾑﾍﾟ ⸝⸝♡",
+ sub:"[c=#ff3d9a]ふつうの日記です[/c]",
+ marquee:"きてくれてありがと(´；ω；｀) 服とｺｽﾒと推しの話ばっかりです 足あとうれしい",
+ mood:"(´；ω；｀)",
+ thanks:"拍手ありがと(´；ω；｀)\nうれしい…♡\nまた来てね",
+ msg:"きてくれてありがと\n[big][c=#ff3d9a]%[/c][/big]\nのﾎﾑﾍﾟです\n\n服・ｺｽﾒ・推しの話\nばっかり書いてます\n\n元気な日も\nそうでもない日も\nそのまま置いてます\n\n足あと[rb]うれしい[/rb]♡\n\n↓めにゅー↓",
+ qa:["名前", "誕生日", "身長", "すきな服のｼﾞｬﾝﾙ", "推し", "すきな色", "最近かったもの", "ひとこと"]};
+
+TPL.pop.txt={  /* ポップ */
+ title:"☆★%のﾎﾑﾍﾟ★☆",
+ sub:"[c=#ffd400]元気にやってます!![/c]",
+ marquee:"いらっしゃい(*^▽^*) 毎日なんか書いてます!! 足あと残してってね♪ ｷﾘ番報告もまってるょ☆",
+ mood:"(*^▽^*)",
+ thanks:"拍手ありがとう(*^▽^*)\nめちゃくちゃうれしい!!\nまた遊びに来てね☆",
+ msg:"いらっしゃい(*^▽^*)\n[big]%の[/big]\n[big][c=#ffd400]ﾎﾑﾍﾟ[/c][/big]だょ!!\n\n毎日なんか書いてます♪\nくだらない話が多いけど\n気にしないでね☆\n\n足あと・拍手\n[big][rb]まってます!![/rb][/big]\n\n↓ﾒﾆｭｰ↓",
+ qa:["名前", "ｱﾀﾞ名", "誕生日", "部活", "すきな教科", "きらいな教科", "すきな音楽", "ひとこと"]};
+
+TPL.street.txt={  /* ストリート */
+ title:"%",
+ sub:"[c=#ffffff]ｽﾆｰｶｰ / 音 / 日記[/c]",
+ marquee:"/// ｽﾆｰｶｰと音楽と日記 足あとﾖﾛｼｸ ///",
+ mood:"(｀・ω・´)",
+ thanks:"拍手ﾄﾞｳﾓ\nまた来て",
+ msg:"///\n[big][c=#ffffff]%[/c][/big]\n\nｽﾆｰｶｰと音楽の話\nあと日記\n\n短くしか書かない\n\n足あと[rb]ﾖﾛｼｸ[/rb]\n\n↓MENU↓",
+ qa:["名前", "地元", "誕生日", "ｽﾆｰｶｰ", "聴いてる音楽", "好きな店", "よく着るﾌﾞﾗﾝﾄﾞ", "ひとこと"]};
+
+TPL.kr.txt={  /* 韓国系 */
+ title:"— ♡ — %のﾎﾑﾍﾟ — ♡ —",
+ sub:"[c=#ff9ad5]ｱﾝﾆｮﾝﾊｾﾖ♡[/c]",
+ marquee:"ｱﾝﾆｮﾝ♡ ｶﾌｪとｺｽﾒと推しの話です 足あとありがとう",
+ mood:"(o´∀`o)",
+ thanks:"拍手ありがとう♡\nうれしいです(o´∀`o)\nまた来てね",
+ msg:"ｱﾝﾆｮﾝﾊｾﾖ♡\n[big][c=#ff9ad5]%[/c][/big]\nのﾎﾑﾍﾟです\n\nｶﾌｪ・ｺｽﾒ・推し\nの話を書いてます\n\nｼﾝﾌﾟﾙにいきたいので\n飾りゎ少なめ\n\n足あと[rb]ありがとう[/rb]♡\n\n↓MENU↓",
+ qa:["名前", "誕生日", "MBTI", "すきなｱｲﾄﾞﾙ", "すきなｶﾌｪ", "ｽｷﾝｹｱ", "いきたい国", "ひとこと"]};
+
+TPL.voc.txt={  /* ボカロ系 */
+ title:"▁▂▃ %のﾎﾑﾍﾟ ▃▂▁",
+ sub:"[c=#1ea7e6]聴いてってください[/c]",
+ marquee:"▁▂▃ 曲と調声の話ばっかりです 感想もらえるとうれしい ▃▂▁",
+ mood:"(=゜ω゜)ﾉ",
+ thanks:"拍手ありがとうございます\n励みになります(=゜ω゜)ﾉ\nまた聴きに来てね",
+ msg:"ようこそ\n[big][c=#1ea7e6]%[/c][/big]\nのﾎﾑﾍﾟへ\n\n曲作ってます\n調声の話も書きます\n\n下手でも\n作るのが楽しいので\n続けてます\n\n感想[rb]もらえるとうれしい[/rb]\n\n↓MENU↓",
+ qa:["名前", "誕生日", "すきな曲", "すきなP", "使ってるｿﾌﾄ", "音域", "作ってるもの", "ひとこと"]};
+
+TPL.y2k.txt={  /* Y2K・サイバー */
+ title:"◇◆ %'s HOMEPAGE ◆◇",
+ sub:"[c=#1ea7e6]WELCOME TO MY PAGE[/c]",
+ marquee:"◇◆ WELCOME ◆◇ ACCESS THANK YOU!! 足あと残してってね ◇◆",
+ mood:"(=゜ω゜)ﾉ",
+ thanks:"CLAP THANK YOU!!\nうれしいです\nまた来てね◇◆",
+ msg:"[big][c=#1ea7e6]WELCOME[/c][/big]\n\n◇◆ [big]%[/big] ◆◇\n\nこのﾎﾑﾍﾟゎ\nすきなものを\n置いておく場所です\n\nACCESS\n[rb]THANK YOU!![/rb]\n\n↓ MENU ↓",
+ qa:["NAME", "B-DAY", "FAVORITE", "SKILL", "MACHINE", "BGM", "LINK", "MESSAGE"]};
+
+/* 文面を取り出す（% をニックネームに置換） */
+function tplTxt(k,nick){
+  var d=TPL.garake.txt,t=(TPL[k]||{}).txt||d,n=String(nick==null?'':nick);
+  function f(a,b){return String(a!=null?a:b).split('%').join(n)}
+  return {title:f(t.title,d.title),sub:f(t.sub,d.sub),marquee:f(t.marquee,d.marquee),
+    mood:f(t.mood,d.mood),msg:f(t.msg,d.msg),thanks:f(t.thanks,d.thanks),
+    qa:(t.qa||d.qa).map(function(l){return [l,'']})};
+}
+/* テンプレを変えたとき、まだ書いてない欄だけ差しかえる（書いた文章ゎ消さない） */
+var LEGACY={msg:"ﾖｳｺｿ(*´∀`*)ﾉ\n[big]めろﾋﾟｮﾝ☆の[/big]\n[big][c=#ff3d9a]わたしのﾎﾑﾍﾟ[/c][/big]へ\n\nﾏﾀｰﾘ更新中ﾃﾞｽ♪\n荒らしゎｽﾙｰでおねがい\n\n足あと・拍手\n[big][rb]大歓迎!![/rb][/big]\n\n↓ﾒﾆｭｰゎこちら↓",
+  marquee:"ようこそ(*´∀`*)ﾉﾞ ゆっくりしてってね☆"};
+
+function applyTplText(nt){
+  if(!TPL[nt]||!R||!D)return;
+  var nick=R.nickname,o=tplTxt(D.tpl,nick),n=tplTxt(nt,nick);
+  ['title','sub','marquee','mood','msg','thanks'].forEach(function(k){
+    var cur=D[k]==null?'':String(D[k]);
+    if(cur===''||cur===o[k]||cur===LEGACY[k])D[k]=n[k];
+  });
+  var written=(D.qa||[]).some(function(r){return String((r&&r[1])||'').trim()!==''});
+  if(!written)D.qa=n.qa;
+}
 var CV=[['bg','背景'],['pat','背景の柄'],['card','画面の中'],['ink','文字'],['hi','メイン色'],['hi2','サブ色']];
 var BUILTIN={prof:'♡ﾌﾟﾛﾌ♡',intro:'♡自己紹介♡',real:'♡ﾘｱﾙ♡',diary:'♡日記♡',photo:'♡写真♡',bbs:'♡BBS♡',ask:'♡質問箱♡',link:'♡ﾘﾝｸ♡'};
 var CLAPS=null,FR=null,KIRI=0,INFO=null,SUSP=false;
@@ -698,7 +806,7 @@ function deco(t){
     if(h===p)break}
   if(blocks.length)h=h.replace(/\u0001HB(\d+)\u0001/g,function(m,bi){return '<iframe class="uhtml ufree" sandbox="allow-scripts allow-top-navigation-by-user-activation" title="自由HTML" srcdoc="'+esc(htmlDoc(blocks[bi]))+'"></iframe>'});
   return h.replace(/\n/g,'<br>')}
-function def(nick){return {tpl:'garake',msg:DEFMSG,sub:'',title:'☆★'+nick+'のﾎﾑﾍﾟ★☆',theme:'pink',marquee:'ようこそ(*´∀`*)ﾉﾞ ゆっくりしてってね☆',mood:'(*´∀`*)',showCounter:true,intro:'',song:'',icon:'',iconPath:'',colors:{},tags:[],thanks:'拍手ありがと(*´∀`*)ﾉ\nまた遊びに来てね♪',showClaps:true,kiri:'',
+function def(nick){var G=tplTxt('garake',nick);return {tpl:'garake',msg:G.msg,sub:G.sub,title:G.title,theme:'pink',marquee:G.marquee,mood:G.mood,showCounter:true,intro:'',song:'',icon:'',iconPath:'',colors:{},tags:[],thanks:G.thanks,showClaps:true,kiri:'',
   qa:[['名前',''],['ﾆｯｸﾈｰﾑ',''],['誕生日',''],['血液型',''],['趣味',''],['好きな食べ物',''],['ﾏｲﾌﾞｰﾑ',''],['最後に一言','']],real:[],
   menu:Object.keys(BUILTIN).map(function(k){return {k:k,l:BUILTIN[k],on:true}}),pages:{}}}
 function fix(d,nick){var b=def(nick);d=d&&typeof d==='object'?d:{};Object.keys(b).forEach(function(k){if(d[k]===undefined)d[k]=b[k]});
@@ -1206,7 +1314,7 @@ function drawUi(){
    (sheet==='parts'||sheet==='opts'?'':'<div class="tools" aria-label="文字の装飾"><button type="button" data-act="sheet" data-v="color" style="color:#ff6fb5">色</button><button type="button" data-act="wrap" data-v="b"><b>B</b></button><button type="button" data-act="wrap" data-v="big">大</button><button type="button" data-act="wrap" data-v="small" style="font-size:11px">小</button><button type="button" data-act="wrap" data-v="blink">点滅</button><button type="button" data-act="wrap" data-v="rb" class="rbt">虹</button><button type="button" data-act="wrap" data-v="mq">流</button><button type="button" data-act="wrap" data-v="center">中</button><button type="button" data-act="sheet" data-v="kao">顔</button><button type="button" data-act="sheet" data-v="emo">♡</button><button type="button" data-act="sheet" data-v="sozai">素材</button></div>')+
    (sheet?'':(canConv(location.hash.replace(/^#/,''))?'<p class="pgtools">このﾍﾟｰｼﾞ：<button type="button" class="ebtn sub" data-act="toHtml">🔧 HTMLに変換'+(htmlOk()?'':'（あと'+htmlLeft()+'）')+'</button></p>':''))+'<div class="acts"><button type="button" class="ebtn sub lt" data-act="sheet" data-v="parts">🎨 ﾃﾞｻﾞｲﾝ（全体）</button><button type="button" class="ebtn sub lt" data-act="sheet" data-v="menu">ﾒﾆｭｰ</button><button type="button" class="ebtn sub lt" data-act="sheet" data-v="opts">⚙ 設定</button><button type="button" class="ebtn sub" data-act="qsave" title="編集画面を開いたまま保存">途中保存</button><button type="button" class="ebtn" data-act="save">保存して閉じる</button><button type="button" class="ebtn sub lt" data-act="view">見た目確認</button></div>'+
    '<div class="st" id="st" role="status">'+(dirty?'まだ保存してないょ':'')+'</div></div>';}
-  var tp=document.getElementById('tp');if(tp)tp.onchange=function(){D.tpl=this.value;D.colors={};changed();draw()};
+  var tp=document.getElementById('tp');if(tp)tp.onchange=function(){applyTplText(this.value);D.tpl=this.value;D.colors={};changed();draw()};
   var th=document.getElementById('th');if(th)th.onchange=function(){D.theme=this.value;D.colors={};changed();draw()};
   var vs=document.getElementById('vis');if(vs)vs.onchange=function(){VIS=this.value;changed()};
   ui.querySelectorAll('[data-cv]').forEach(function(el){el.oninput=function(){var k=el.getAttribute('data-cv');D.colors[k]=el.value;applyColors();readGlit();changed();var t=ui.querySelector('[data-cvh="'+k+'"]'),n=ui.querySelector('[data-cvn="'+k+'"]');if(t)t.value=el.value;if(n)n.textContent=PARTS.colorName(el.value)+'（変えた色）'}});
@@ -1277,7 +1385,7 @@ document.addEventListener('click',async function(e){var b=e.target.closest('[dat
   else if(a==='m_restore'){await restore(iv)}
   else if(a==='m_del'){if(await UI.ask('この保存を消す？（元に戻せないょ）')){try{await DB.delBackup(iv);await boxView()}catch(err){UI.tell(err.message)}}}
   else if(a==='m_skin'){D.theme=v;closeM();ED=true;changed();draw()}
-  else if(a==='m_tpl'){D.tpl=v;D.colors={};closeM();ED=true;changed();draw()}
+  else if(a==='m_tpl'){applyTplText(v);D.tpl=v;D.colors={};closeM();ED=true;changed();draw()}
   else if(a==='view'){ED=false;sheet='';PREV=true;draw()}
   else if(a==='back_edit'){PREV=false;ED=true;draw()}
   else if(a==='sheet'){var was=sheet;sheet=sheet===v?'':v;if(!isT()&&(was==='parts'||sheet==='parts'))draw();else drawUi()}
