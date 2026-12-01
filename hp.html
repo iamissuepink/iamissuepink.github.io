@@ -773,7 +773,7 @@ function applyTplText(nt){
   var nick=R.nickname,o=tplTxt(D.tpl,nick),n=tplTxt(nt,nick);
   ['title','sub','marquee','mood','msg','thanks','poem','rule'].forEach(function(k){
     var cur=D[k]==null?'':String(D[k]);
-    if(cur===''||cur===o[k]||cur===LEGACY[k])D[k]=n[k];
+    if(cur===''||cur===o[k]||cur===LEGACY[k]||cur===oldTxt(D.tpl,nick)[k])D[k]=n[k];
   });
   var written=(D.qa||[]).some(function(r){return String((r&&r[1])||'').trim()!==''});
   if(!written)D.qa=n.qa;
@@ -810,7 +810,7 @@ function deco(t){
 function def(nick){var G=tplTxt('garake',nick);return {tpl:'garake',msg:G.msg,sub:G.sub,title:G.title,poem:G.poem,rule:G.rule,theme:'pink',marquee:G.marquee,mood:G.mood,showCounter:true,intro:'',song:'',icon:'',iconPath:'',colors:{},tags:[],thanks:G.thanks,showClaps:true,kiri:'',
   qa:[['名前',''],['ﾆｯｸﾈｰﾑ',''],['誕生日',''],['血液型',''],['趣味',''],['好きな食べ物',''],['ﾏｲﾌﾞｰﾑ',''],['最後に一言','']],real:[],
   menu:Object.keys(BUILTIN).map(function(k){return {k:k,l:BUILTIN[k],on:true}}),pages:{}}}
-function fix(d,nick){var b=def(nick);d=d&&typeof d==='object'?d:{};if(d.poem===undefined||d.rule===undefined){var tt=tplTxt(TPL[d.tpl]?d.tpl:'garake',nick);if(d.poem===undefined)d.poem=tt.poem;if(d.rule===undefined)d.rule=tt.rule}Object.keys(b).forEach(function(k){if(d[k]===undefined)d[k]=b[k]});
+function fix(d,nick){var b=def(nick);d=d&&typeof d==='object'?d:{};if(typeof oldTxt==='function'&&d.tpl&&TPL[d.tpl]){var ov=oldTxt(d.tpl,nick),nv=tplTxt(d.tpl,nick);['title','sub','marquee','mood','msg','thanks','poem','rule'].forEach(function(k){if(d[k]!=null&&ov[k]!=null&&d[k]===ov[k])d[k]=nv[k]})}if(d.poem===undefined||d.rule===undefined){var tt=tplTxt(TPL[d.tpl]?d.tpl:'garake',nick);if(d.poem===undefined)d.poem=tt.poem;if(d.rule===undefined)d.rule=tt.rule}Object.keys(b).forEach(function(k){if(d[k]===undefined)d[k]=b[k]});
   if(!Array.isArray(d.qa))d.qa=[];if(!Array.isArray(d.real))d.real=[];if(!Array.isArray(d.menu))d.menu=b.menu;
   if(!d.pages||typeof d.pages!=='object')d.pages={};if(!d.colors||typeof d.colors!=='object')d.colors={};if(!Array.isArray(d.tags))d.tags=[];if(!TPL[d.tpl])d.tpl='garake';
   d.design=PARTS.norm(d.design);var hh={};if(d.html&&typeof d.html==='object')['top','prof','intro','real'].forEach(function(k){var x=d.html[k];if(x&&typeof x==='object'&&typeof x.h==='string')hh[k]={h:x.h,h0:typeof x.h0==='string'?x.h0:x.h,conv:x.conv||''}});d.html=hh;if(!TPL[d.tpl])d.tpl='garake';
@@ -1157,6 +1157,68 @@ function enMix(s){return Array.from(String(s)).map(function(c,i){var o=c.charCod
  voc:["誰かのｲﾔﾎﾝの中で\n3分だけ\n[c=#28e0ff]生きられたら[/c]\nそれでいい","ｷﾘ番ゎ3939(ｻﾝｷｭｰ)♪\n踏んだらBBSで報告してね\n曲の無断転載・自作発言ゎきんし"],
  y2k:["> hello world\n> このﾍﾟｰｼﾞゎ\n> [c=#1a3fd6]工事中[/c]です..._","# KIRIBAN : 2000\n# 無断転載きんし\n# 相互ﾘﾝｸゎ BBS まで"]};
  Object.keys(P).forEach(function(k){if(TPL[k]&&TPL[k].txt){TPL[k].txt.poem=P[k][0];TPL[k].txt.rule=P[k][1];TPL[k].txt.msg=TPL[k].txt.msg.replace(/\n\n↓[^\n]*↓$/,'')}})})();
+/* ===== 文面 v2（2026-12-01）：@peps!のｻﾝﾌﾟﾙの書き方（小さい字・記号・顔文字・素材入り・説明しない） =====
+   v1（11/30）の文面のまま書きかえてない欄ゎ、開いたときに自動でv2になる（fix）。書いた文章ゎそのまま */
+var TXT_V1={};Object.keys(TPL).forEach(function(k){if(TPL[k].txt)TXT_V1[k]=JSON.parse(JSON.stringify(TPL[k].txt))});
+(function(){var N={
+garake:{title:"☆★%のﾎﾑﾍﾟ★☆",sub:"[c=#ff69b4]*｡ﾟ+.ﾟぃらっしゃぃ.ﾟ+｡*[/c]",
+ marquee:"(ﾉ´∀｀)ﾉ..+ﾟＷЁＬＣＯМЁﾟ+..ヽ(´∀｀ヽ) 足ぁと・ｷﾘ番報告ょろしくね☆",mood:"(*´∀｀*)",
+ msg:"[s=m/heart_pink.gif]ﾖｳｺｿ[s=m/heart_pink.gif]\n[big][c=#ff3d9a]%[/c]のﾎﾑﾍﾟ[/big]\n\nｱｸｾｽありがとぅ(*´ω｀*)\n\n日記ゎほぼ毎日\nﾌﾟﾛﾌゎたまに更新しま～す\n\nﾄﾓﾀﾞﾁゎﾀﾞﾚでも大歓迎!!\n足ぁとｷﾀら[rb]ｾﾞｯﾀｲ[/rb]返しにいきます[s=m/star_yellow.gif]",
+ poem:"[c=#ff69b4]ずっと[/c]一緒に\nぃようね?\n\n[small]ｹﾝｶしても[/small]\n[small]すぐ[c=#87cefa]ﾅｶﾅｵﾘ[/c][/small]\n\n[big]ﾀﾞｲｽｷ[/big]な\nﾐﾝﾅへ[s=m/heart_beat.gif]",
+ rule:"[c=#ff3d9a]ｷﾘ番[/c]ゎ 100・333・777・1000\n踏んだらBBSに報告ﾋｯｽ!!\n\n荒らし・ﾁｪｰﾝ×\n無断転載×\nﾘﾝｸゎﾌﾘｰだょ♪",
+ thanks:"ﾊﾟﾁﾊﾟﾁありがと～(ﾉ*´∀｀*)ﾉ\nﾏｼﾞ励みになりますっ!!"},
+gal:{title:"★☆%のﾎﾑﾍﾟ☆★",sub:"[c=#ff2e97]♛ｷﾞｬﾙﾏｲﾝﾄﾞ♛[/c]",
+ marquee:"ﾁｬｵ(ﾉ´∀｀*)ﾉ 絡みﾊﾞﾁｺｲ!! 足ぁと返しゎ絶対だし★ 相互ﾘﾝｸゎBBSからどぅぞ♪",mood:"☆(ゝω・)v",
+ msg:"ぁりがと(ﾉ´∀｀*)ﾉ\n[big][c=#ff2e97]%[/c][/big]のﾎﾑﾍﾟだょ★\n\nﾌﾟﾘ大好き\nﾄﾓﾀﾞﾁ大好き\nｶﾗｵｹ大好き\n\n[blink]絡みﾏｼﾞﾊﾞﾁｺｲ!![/blink]\n足ぁとゎ[rb]ぜったぃ返す[/rb]からね☆",
+ poem:"ｵﾄﾓﾀﾞﾁゎ\n[big]ｽﾞｯ友[/big]★\n\n[c=#ff2e97]○○ﾁｬﾝ[/c]と\n[c=#ff69b4]△△ﾁｬﾝ[/c]ゎ\nﾏｼﾞ神!!",
+ rule:"ｷﾘ番ゎ777!!\n踏んだら即BBS☆\nﾊﾟｸﾘ・ｱﾗｼゎﾏｼﾞ無理",
+ thanks:"拍手ぁりがと♪♪\nﾁｮｰうれしぃ(ﾉ´∀｀*)ﾉ"},
+yume:{title:"*｡ﾟ+%のおへや+ﾟ｡*",sub:"[c=#ff9ad5]ゆめかわ[/c][c=#9ad8ff]だいすき[/c]",
+ marquee:"☆*:.｡. ょぅこそ .｡.:*☆ ゆっくりしていってね♪",mood:"(〃▽〃)",
+ msg:"[s=m/ribbon_pink.gif]ょぅこそ[s=m/ribbon_pink.gif]\n[big]%[/big]の\n[c=#ff9ad5]おへや[/c]へ♪\n\nぱすてるからーと\nぅさぎさんが\nだいすきです[s=m/usagi.gif]\n\nあしあと\nのこしてくれたら\nうれしぃな(〃▽〃)",
+ poem:"ほしに\nおねがいしたら\n[c=#b46cff]かなう[/c]かな?\n\n[small]ないしょの[/small]\n[small]おねがいごと[/small][s=m/star_pink.gif]",
+ rule:"きりばんゎ 100・500・1000\nふんだら おしえてね♪\n\nむだんてんさい×\nあらし×",
+ thanks:"ぱちぱち ありがとぅ♡\nとっても うれしぃです(〃▽〃)"},
+jirai:{title:"♡⸝⸝ %のﾎﾑﾍﾟ ⸝⸝♡",sub:"[c=#ff8fc0]ﾋﾟﾝｸと黒しか勝たん[/c]",
+ marquee:"♡ 足あとくれたら絶対いく ♡ ﾘﾎﾞﾝとﾌﾘﾙが正義 ♡ 相互ﾘﾝｸ募集中 ♡",mood:"(´；ω；｀)",
+ msg:"[s=m/ribbon_black.gif]ょぅこそ[s=m/ribbon_black.gif]\n[c=#ff8fc0]%[/c]のﾎﾑﾍﾟ\n\n量産型しか勝たん\nﾋﾟﾝｸと黒しか着ない\n\n推しの話多め\n相互ﾘﾝｸゎお気軽に♡",
+ poem:"かわいく\nなりたい\n\n[small]世界でいちばん[/small]\n[c=#ff8fc0]じゃなくていいから[/c]\n[small]あのこの[/small]\n[big]いちばん[/big]に",
+ rule:"ｷﾘ番ゎ1000♡\n踏んだらBBSで教えてね\n\n晒し・無断ｽｸｼｮ×\n仲良くしてくれる子ゎ相互ﾘﾝｸ大歓迎",
+ thanks:"拍手ありがと(´；ω；｀)\nうれしすぎて泣く…♡"},
+pop:{title:"☆★%のﾎﾑﾍﾟ★☆",sub:"[c=#ffd400]毎日がｷﾗｷﾗ!![/c]",
+ marquee:"★★ﾖｳｺｿ!!★★ ｷﾘ番ｹﾞｯﾀｰさんゎBBSに報告してね!! 相互ﾘﾝｸ募集中!!",mood:"(*^▽^*)",
+ msg:"[big]ｲﾗｯｼｬｲ!![/big]\n\n[c=#ff4fa3]%[/c]だょ(*^▽^*)\n\n部活と\nｶﾗｵｹと\nｹﾞｰｾﾝが\n[rb]生きがい!![/rb]\n\n足ぁと・拍手ﾏｯﾃﾏｽ☆",
+ poem:"ｸﾗｽのﾐﾝﾅ\n[c=#ff4fa3]大[/c][c=#2ec4ff]好[/c][c=#7ee04a]き[/c]だぁぁ!!\n\n[small]卒業しても[/small]\n[small]ずっとﾄﾓﾀﾞﾁでいよーね[/small]",
+ rule:"★ｷﾘ番★ 100・500・1000\nｹﾞｯﾄしたらBBSに書いてね!!\n\n荒らし ×\n無断転載 ×\n相互ﾘﾝｸ ◎",
+ thanks:"拍手ｻﾝｷｭｰ!!(*^▽^*)\nﾁｮｰ元気でた!!"},
+street:{title:"%",sub:"[c=#3df2ff]B-BOY / HIPHOP / 地元[/c]",
+ marquee:"/// YO!! ｱｸｾｽさんきゅ ﾀﾞﾁ募集中 足あとﾖﾛｼｸ ///",mood:"(｀・ω・´)",
+ msg:"ﾁｰｯｽ\n[big]%[/big]のﾎﾑﾍﾟ\n\n更新ゎ気まぐれ\n地元とﾀﾞﾁと音楽\n\n絡みたい奴ゎBBSへ\n[c=#ffd21f]ONE LOVE[/c]",
+ poem:"地元ﾒﾝﾂ\n[big]ｽﾞｯﾄﾂﾚ[/big]\n\n[c=#ff2b8a]ﾏｼﾞ[/c]感謝\n[c=#ffd21f]PEACE!![/c]",
+ rule:"ｷﾘ番 1000 踏んだら報告\n荒らしｽﾙｰ\n無断転載NG\n相互ﾘﾝｸゎBBSで",
+ thanks:"拍手ｻﾝｸｽ!!\nﾏｼﾞ感謝!! PEACE"},
+kr:{title:"♡%のﾎﾑﾍﾟ♡",sub:"[c=#ff6f9f]안녕♡ｱﾝﾆｮﾝ[/c]",
+ marquee:"♡ 안녕하세요 ♡ ｶﾌｪ巡りと韓国ｺｽﾒ大好き ♡ 相互ﾘﾝｸ募集中 ♡",mood:"(o´∀`o)",
+ msg:"ｱﾝﾆｮﾝ(o´∀`o)ﾉ\n[c=#ff6f9f]%[/c]のﾎﾑﾍﾟだょ\n\n最近ﾊﾏってるもの\n・韓国のお菓子\n・ﾃﾞｺﾉｰﾄ作り\n・推しのﾄﾚｶ\n\n足あとうれしい♡",
+ poem:"오늘도 수고했어\n[small](今日もおつかれ)[/small]\n\nﾃﾞｺﾉｰﾄ\n[c=#ff6f9f]1ﾍﾟｰｼﾞ[/c]完成♡",
+ rule:"ｷﾘ番ゎ1000♡\nｹﾞｯﾄしたらBBSで教えてね\n\nﾉｰﾄ・写真の無断転載×\n相互ﾘﾝｸゎBBSから♡",
+ thanks:"고마워♡ ｺﾏｳｫ\n拍手ありがとう(o´∀`o)"},
+voc:{title:"▁▂▃ %のﾎﾑﾍﾟ ▃▂▁",sub:"[c=#28e0ff]ﾎﾞｶﾛ廃[/c]",
+ marquee:"♪ ﾎﾞｶﾛ好きさん大歓迎!! 歌ってみた・ｲﾗｽﾄ・感想なんでもBBSへ ♪",mood:"(=゜ω゜)ﾉ",
+ msg:"ようこそ♪\n[c=#28e0ff]%[/c]のﾎﾑﾍﾟへ\n\nﾎﾞｶﾛ廃です(=゜ω゜)ﾉ\n最近ゎ調教の練習中\n\nｵｽｽﾒの曲あったら\nBBSで教えてくださぃ!!",
+ poem:"毎日\nｲﾔﾎﾝで[c=#28e0ff]ﾎﾞｶﾛ[/c]\n\nﾃｽﾄ中も\n脳内再生ﾘﾋﾟｰﾄ♪",
+ rule:"ｷﾘ番ゎ3939(ｻﾝｷｭｰ)!!\n踏んだらBBSで報告してね\n\n曲・ｲﾗｽﾄの無断転載×\n自作発言×",
+ thanks:"拍手ありがとうございます!!\n励みになります(=゜ω゜)ﾉ"},
+y2k:{title:"◇◆ %'s HOMEPAGE ◆◇",sub:"[c=#1a3fd6]since 2000[/c]",
+ marquee:"◇◆ WELCOME TO MY HOMEPAGE ◆◇ ﾘﾝｸﾌﾘｰ ◇◆ ｷﾘ番ｹﾞｯﾀｰさんゎ BBSへ ◇◆",mood:"(=゜ω゜)ﾉ",
+ msg:"[big][c=#1a3fd6]ＷＥＬＣＯＭＥ!![/c][/big]\n\n%のﾎﾑﾍﾟへようこそ\n\n[blink]★工事中★[/blink]\nﾍﾟｰｼﾞゎ少しずつ\n増やしていきます\n\nﾘﾝｸﾌﾘｰ・相互歓迎!!",
+ poem:"> 今日の一言\n> ﾊﾟｿｺﾝ\n> 買ってもらった!!_",
+ rule:"# KIRIBAN : 2000\n# 踏んだらBBSへ\n# 無断転載きんし\n# ﾘﾝｸﾌﾘｰ",
+ thanks:"CLAP THANK YOU!!\nまた来てね◇◆"}};
+ Object.keys(N).forEach(function(k){if(TPL[k]&&TPL[k].txt)Object.assign(TPL[k].txt,N[k])})})();
+function oldTxt(k,nick){var t=TXT_V1[k]||TXT_V1.garake||{},n=String(nick==null?'':nick),o={};
+  ['title','sub','marquee','mood','msg','thanks','poem','rule'].forEach(function(f){o[f]=t[f]==null?null:String(t[f]).split('%').join(n)});return o}
+
 
 var SLOTN={poem:'ﾎﾟｴﾑ',rule:'ぉ約束（ｷﾘ番など）',title:'ﾎﾑﾍﾟ名',sub:'ﾎﾑﾍﾟ名の下のひとこと',marquee:'流れる文字',mood:'今日の気分',msg:'TOPの文',photo:'TOP写真',menu:'ﾒﾆｭｰ',opts:'ｶｳﾝﾀｰ・拍手・曲',tags:'タグ'};
 function isT(){return !!(D&&TPLH[D.tpl])}
